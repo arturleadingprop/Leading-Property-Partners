@@ -186,6 +186,7 @@
   .why-list { list-style: none; }
   .why-list li { display: flex; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.84rem; color: rgba(255,255,255,0.6); line-height: 1.5; font-weight: 300; list-style: none; }
   .why-list li::before { content: '\2192'; color: var(--gold); flex-shrink: 0; font-size: 0.8rem; margin-top: 0.1rem; }
+  #page-ssh .why-list li { color: var(--text-mid); border-bottom-color: var(--cream-dark); }
 
   .ssh-section { background: linear-gradient(135deg, #1C0E04, #3A1810, #2A140A); position: relative; overflow: hidden; }
   .ssh-section::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(182,147,79,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(182,147,79,0.03) 1px, transparent 1px); background-size: 50px 50px; }
@@ -337,6 +338,11 @@
   .ssh-fact { background: var(--white); border: 1px solid var(--cream-dark); border-radius: 8px; padding: 1.5rem; text-align: center; }
   .ssh-fact-value { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--gold-dark); line-height: 1; margin-bottom: 0.4rem; }
   .ssh-fact-label { font-size: 0.72rem; color: var(--text-mid); letter-spacing: 0.06em; text-transform: uppercase; }
+  .ssh-risk-warning { margin-top: 1.25rem; background: var(--white); border: 1px solid var(--cream-dark); border-left: 3px solid var(--gold); border-radius: 8px; padding: 1rem 1.15rem; font-size: 0.82rem; line-height: 1.7; color: var(--text-mid); font-weight: 400; max-width: 860px; }
+  .ssh-risk-warning strong { display: block; font-family: var(--font-body); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.4rem; font-weight: 600; }
+  .ssh-risk-warning-dark { background: rgba(255,255,255,0.05); border-color: rgba(182,147,79,0.28); color: rgba(255,255,255,0.78); }
+  .ssh-risk-warning-dark strong { color: var(--gold); }
+  .ssh-yield-note { margin-top: 0.85rem; font-size: 0.78rem; line-height: 1.65; color: rgba(255,255,255,0.62); font-weight: 300; max-width: 640px; }
   .ssh-benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
   .ssh-benefit { padding: 1.75rem; border: 1px solid var(--cream-dark); border-radius: 8px; background: var(--white); }
   .ssh-benefit-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
@@ -398,6 +404,8 @@
     .ssh-benefits-grid { grid-template-columns: 1fr; }
     .guide-grid { grid-template-columns: 1fr; }
     .ssh-key-facts { grid-template-columns: 1fr 1fr; }
+    .ssh-two-col { grid-template-columns: 1fr !important; gap: 2rem !important; }
+    .ssh-risk-warning { font-size: 0.78rem; padding: 0.9rem 1rem; }
   }
 
   /* ============ LEAD CAPTURE MODAL ============ */
@@ -701,7 +709,7 @@ function toggleMobile() {
         <div class="premium-eyebrow">SMART INVESTMENTS. STRONGER FUTURES.</div>
         <h1>Strategic Property<br><em>Investments</em></h1>
         <div class="premium-hero-accent">Built for You.</div>
-        <p>We connect investors to high-yielding property opportunities across the UK, with expert guidance at every step.</p>
+        <p>We connect investors to UK property opportunities, with expert guidance at every step.</p>
         <div class="premium-home-actions">
           <a href="/developments" class="premium-btn premium-btn-gold" onclick="return siteNav(event,'/developments')">VIEW DEVELOPMENTS <span>→</span></a>
           <a href="https://api.leadconnectorhq.com/widget/booking/q0ruHasbYhlsfUMa28YT" target="_blank" rel="noopener" class="premium-btn premium-btn-outline">BOOK A STRATEGY CALL <span>→</span></a>
@@ -711,7 +719,7 @@ function toggleMobile() {
   </section>
 
   <section class="premium-proof-strip">
-    <div class="premium-proof-item"><span class="premium-proof-icon">↗</span><div><strong>HIGH RETURNS</strong><small>Access high-yielding, secure<br>property investments.</small></div></div>
+    <div class="premium-proof-item"><span class="premium-proof-icon">↗</span><div><strong>UK PROPERTY</strong><small>Access selected UK<br>property opportunities.</small></div></div>
     <div class="premium-proof-item"><span class="premium-proof-icon">◇</span><div><strong>RISK MANAGED</strong><small>Carefully vetted opportunities<br>with expert due diligence.</small></div></div>
     <div class="premium-proof-item"><span class="premium-proof-icon">♧</span><div><strong>EXPERT SUPPORT</strong><small>End-to-end support from<br>sourcing to completion.</small></div></div>
     <div class="premium-proof-item"><span class="premium-proof-icon">⌁</span><div><strong>TRUSTED PARTNER</strong><small>A reliable partner committed<br>to your long-term success.</small></div></div>
@@ -753,6 +761,7 @@ function toggleMobile() {
       <a href="/developments" onclick="return siteNav(event,'/developments')">VIEW ALL DEVELOPMENTS <span>→</span></a>
     </div>
     <div id="home-featured-developments" class="featured-home-grid"><div class="lpp-loading">Loading featured developments…</div></div>
+    <p style="max-width:1300px;margin:1rem auto 0;font-size:0.72rem;color:var(--text-mid);line-height:1.6;font-weight:300;">Any yield figures shown are illustrative only and subject to individual lease terms, operator performance, and property-specific factors. Capital is at risk.</p>
   </section>
 
   <div class="premium-image-credit">Guide photography: Wikimedia Commons — photographs used under their respective Creative Commons licences.</div>
@@ -773,7 +782,7 @@ function toggleMobile() {
       <h2 class="section-title">Built on Trust,<br><em>Driven by Results</em></h2>
       <div class="divider"></div>
       <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:1rem;">Leading Property Partners was founded with a singular mission: to democratise access to high-quality, professionally managed UK property investment. We believe that building wealth through property should not require significant time, deep market knowledge, or the burden of day-to-day management.</p>
-      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:1rem;">Our team of dedicated property specialists sources, vets, and manages investment opportunities across the UK&#39;s most dynamic markets , from off-plan developments in Manchester to government-backed Specialist Supported Housing nationwide.</p>
+      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:1rem;">Our team of dedicated property specialists sources, vets, and manages investment opportunities across the UK&#39;s most dynamic markets, from off plan developments in Manchester to Specialist Supported Housing nationwide.</p>
       <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;">We focus on hands-off property investment opportunities and our dedicated Specialist Supported Housing division.</p>
     </div>
     <div>
@@ -793,7 +802,7 @@ function toggleMobile() {
         <div class="value-card"><div class="value-icon">&#127919;</div><div class="value-title">Investor-First Approach</div><p class="value-text">Every recommendation is made in the best interest of our investors. We only present opportunities we believe in.</p></div>
         <div class="value-card"><div class="value-icon">&#128269;</div><div class="value-title">Thorough Due Diligence</div><p class="value-text">Every development and property is rigorously assessed before we offer it to our investor community.</p></div>
         <div class="value-card"><div class="value-icon">&#129309;</div><div class="value-title">Long-Term Relationships</div><p class="value-text">We measure success by the long-term wealth creation of our clients, not short-term transaction volumes.</p></div>
-        <div class="value-card"><div class="value-icon">&#128161;</div><div class="value-title">Education &amp; Transparency</div><p class="value-text">We empower investors with knowledge. No jargon, no hidden fees. Just clear, honest investment advice.</p></div>
+        <div class="value-card"><div class="value-icon">&#128161;</div><div class="value-title">Education &amp; Transparency</div><p class="value-text">We empower investors with knowledge. No jargon, no hidden fees. Just clear, honest information.</p></div>
       </div>
     </div>
   </section>
@@ -870,7 +879,7 @@ function toggleMobile() {
           <div class="service-full-icon">&#127959;</div>
           <h3 class="service-full-title">Off-Plan Property Investment</h3>
           <p class="service-full-text">Purchase residential units before completion, securing below-market pricing and benefitting from capital growth throughout the build period.</p>
-          <ul class="feature-list"><li>Below-market entry pricing</li><li>Capital appreciation during build</li><li>Reservation with staged payment plans</li><li>NHBC 10-year structural warranty</li><li>Projected yields of 6&ndash;10% upon completion</li></ul>
+          <ul class="feature-list"><li>Below-market entry pricing</li><li>Capital appreciation during build</li><li>Reservation with staged payment plans</li><li>NHBC 10-year structural warranty</li><li>Illustrative projected yields of 6&ndash;10% upon completion, subject to individual lease terms, operator performance, and property-specific factors</li></ul>
           <div class="tag-list" style="margin-top:1.25rem;"><span class="tag">Low Entry Cost</span><span class="tag">Capital Growth</span><span class="tag">New Build</span></div>
         </div>
         <div class="service-full-card">
@@ -884,15 +893,20 @@ function toggleMobile() {
           <div>
             <div class="service-full-icon" style="background:rgba(182,147,79,0.15);">&#127968;</div>
             <h3 class="service-full-title">Specialist Supported Housing</h3>
-            <p class="service-full-text" style="color:rgba(255,255,255,0.6);">SSH properties are let to regulated care providers on long-term government-backed leases. Investors enjoy exceptional yields, guaranteed rents, and zero management responsibility.</p>
+            <p class="service-full-text" style="color:rgba(255,255,255,0.6);">SSH properties are typically let to care providers on long term leases. Yields are illustrative only and depend on individual lease terms, operator performance, and property-specific factors. Day to day management is usually handled by the operator.</p>
           </div>
           <div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;">
-              <div style="background:rgba(182,147,79,0.1);border:1px solid rgba(182,147,79,0.2);border-radius:6px;padding:1rem;text-align:center;"><div style="font-family:var(--font-display);font-size:1.8rem;color:var(--gold);font-weight:600;">16.8%</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;">Net Yield</div></div>
-              <div style="background:rgba(182,147,79,0.1);border:1px solid rgba(182,147,79,0.2);border-radius:6px;padding:1rem;text-align:center;"><div style="font-family:var(--font-display);font-size:1.8rem;color:var(--gold);font-weight:600;">25yr</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;">Lease Term</div></div>
+              <div style="background:rgba(182,147,79,0.1);border:1px solid rgba(182,147,79,0.2);border-radius:6px;padding:1rem;text-align:center;"><div style="font-family:var(--font-display);font-size:1.8rem;color:var(--gold);font-weight:600;">16.8%</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;">Illustrative Net Yield</div></div>
+              <div style="background:rgba(182,147,79,0.1);border:1px solid rgba(182,147,79,0.2);border-radius:6px;padding:1rem;text-align:center;"><div style="font-family:var(--font-display);font-size:1.8rem;color:var(--gold);font-weight:600;">25yr</div><div style="font-size:0.65rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;">Typical Lease Term</div></div>
             </div>
-            <ul class="feature-list" style="margin-top:0;"><li style="color:rgba(255,255,255,0.6);">Government-backed income stream</li><li style="color:rgba(255,255,255,0.6);">CPI+1% annual rent reviews</li><li style="color:rgba(255,255,255,0.6);">No voids, no tenant management</li><li style="color:rgba(255,255,255,0.6);">Properties from &#163;99,950</li></ul>
+            <p class="ssh-yield-note">Figures are illustrative only and subject to individual lease terms, operator performance, and property-specific factors.</p>
+            <ul class="feature-list" style="margin-top:0;"><li style="color:rgba(255,255,255,0.6);">Income may be linked to Housing Benefit arrangements</li><li style="color:rgba(255,255,255,0.6);">Some leases include CPI linked rent reviews</li><li style="color:rgba(255,255,255,0.6);">Provider led management, subject to the lease</li><li style="color:rgba(255,255,255,0.6);">Properties from &#163;99,950</li></ul>
             <button class="btn-primary" style="margin-top:1rem;" href="javascript:void(0)" onclick="siteNav(event,'/ssh')">View SSH Properties</button>
+          </div>
+          <div class="ssh-risk-warning ssh-risk-warning-dark" role="note" style="grid-column:1/-1;max-width:none;">
+            <strong>Capital at risk and unregulated property warning</strong>
+            Direct residential and Specialist Supported Housing property purchases are unregulated tangible real estate assets. They are not regulated by the Financial Conduct Authority (FCA) and are not covered by the Financial Services Compensation Scheme (FSCS) or the Financial Ombudsman Service (FOS). Capital is at risk. Property values and rental income can fall as well as rise. Yields are illustrative only and are not guaranteed. Income depends on individual lease terms and operator performance. Information on this website is for general information only and does not constitute regulated financial, investment, mortgage, or tax advice.
           </div>
         </div>
       </div>
@@ -927,7 +941,11 @@ function toggleMobile() {
   <section style="background:var(--cream);"><div class="container">
     <div class="section-label">Current Opportunities</div>
     <h2 class="section-title" style="margin-bottom:0.5rem;">Available <em>Developments</em></h2>
-    <p style="font-size:0.88rem;color:var(--text-mid);font-weight:300;margin-bottom:2rem;">Browse our current investment opportunities. Featured developments are shown first.</p>
+    <p style="font-size:0.88rem;color:var(--text-mid);font-weight:300;margin-bottom:1rem;">Browse our current investment opportunities. Featured developments are shown first. Any yield or rental income figures are illustrative only and subject to individual lease terms, operator performance, and property-specific factors.</p>
+    <div class="ssh-risk-warning" role="note" style="margin:0 0 2rem;max-width:none;">
+      <strong>Capital at risk and unregulated property warning</strong>
+      Direct residential and Specialist Supported Housing property purchases are unregulated tangible real estate assets. They are not regulated by the Financial Conduct Authority (FCA) and are not covered by the Financial Services Compensation Scheme (FSCS) or the Financial Ombudsman Service (FOS). Capital is at risk. Property values and rental income can fall as well as rise. Yields are illustrative only and are not guaranteed. Income depends on individual lease terms and operator performance. Information on this website is for general information only and does not constitute regulated financial, investment, mortgage, or tax advice.
+    </div>
     <div class="dev-filter-bar">
       <button class="dev-filter active" onclick="filterDevs('all',this)">All</button>
       <button class="dev-filter" onclick="filterDevs('Off-Plan',this)">Off-Plan</button>
@@ -969,7 +987,7 @@ function toggleMobile() {
         <li>Capital appreciation throughout the build period</li>
         <li>Staged payment structures to manage cash flow</li>
         <li>NHBC 10-year structural warranty on all new builds</li>
-        <li>Projected NET yields of 6 to 10% upon completion</li>
+        <li>Illustrative projected NET yields of 6 to 10% upon completion, subject to individual lease terms, operator performance, and property-specific factors</li>
         <li>Fully managed with tenants sourced before handover</li>
       </ul>
       <div class="tag-list" style="margin-top:1.5rem;"><span class="tag">Capital Growth</span><span class="tag">New Build</span><span class="tag">Below Market Price</span><span class="tag">Hands-Off</span></div>
@@ -1521,13 +1539,13 @@ function renderDevs() {
     var statusLabel = d.status || 'Available';
     var completion  = d.completionStatus === 'Completed' ? 'Completed' : (d.completionTimeframe || 'Off-Plan');
     var price  = d.price  ? '&pound;' + Number(d.price).toLocaleString('en-GB') : '';
-    var yld    = d.yield  ? d.yield + '% NET' : '';
+    var yld    = d.yield  ? d.yield + '% NET illustrative' : '';
     var beds   = d.bedrooms ? d.bedrooms + ' bed' : '';
     var loc    = [d.area, d.city].filter(Boolean).join(', ');
 
     // Image overlay chips
     var depositChip = d.depositLevel ? '<span style="background:rgba(255,255,255,0.92);color:var(--navy);padding:0.2rem 0.55rem;border-radius:4px;font-size:0.62rem;font-weight:700;letter-spacing:0.06em;">&#128203; ' + d.depositLevel + '% DEPOSIT</span>' : '';
-    var yieldChip   = d.expectedYield ? '<span style="background:rgba(182,147,79,0.92);color:#fff;padding:0.2rem 0.55rem;border-radius:4px;font-size:0.62rem;font-weight:700;letter-spacing:0.06em;">&#128200; ' + d.expectedYield + '% YIELD</span>' : '';
+    var yieldChip   = d.expectedYield ? '<span style="background:rgba(182,147,79,0.92);color:#fff;padding:0.2rem 0.55rem;border-radius:4px;font-size:0.62rem;font-weight:700;letter-spacing:0.06em;">&#128200; ' + d.expectedYield + '% ILLUSTRATIVE YIELD</span>' : '';
     var chipsHtml   = (depositChip || yieldChip) ? '<div style="position:absolute;bottom:0.7rem;left:0.7rem;display:flex;flex-wrap:wrap;gap:0.35rem;">' + depositChip + yieldChip + '</div>' : '';
 
     // Badge (e.g. "50% Sold")
@@ -1666,7 +1684,8 @@ document.addEventListener('DOMContentLoaded', function() {
           <div style="background:var(--navy);border-radius:10px;padding:2rem;position:sticky;top:100px;">
             <div class="section-label" style="color:var(--gold);">Investment Summary</div>
             <div id="dev-detail-price" style="font-family:var(--font-display);font-size:2.2rem;color:var(--white);font-weight:600;margin:0.5rem 0;"></div>
-            <div id="dev-detail-yield" style="font-family:var(--font-display);font-size:1.4rem;color:var(--gold);margin-bottom:1.5rem;"></div>
+            <div id="dev-detail-yield" style="font-family:var(--font-display);font-size:1.4rem;color:var(--gold);margin-bottom:0.5rem;"></div>
+            <p id="dev-detail-yield-note" style="display:none;font-size:0.68rem;color:rgba(255,255,255,0.55);line-height:1.55;margin-bottom:1rem;">Illustrative yield only. Subject to individual lease terms, operator performance, and property-specific factors. Capital is at risk. Direct property purchases are unregulated and are not covered by the FSCS or FOS.</p>
             <div id="dev-detail-sidebar-stats" style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.5rem;"></div>
             <button id="dev-detail-brochure-btn" class="btn-primary" style="width:100%;padding:1rem;margin-bottom:0.75rem;">Request Brochure</button>
             <button id="dev-detail-enquire-btn" class="btn-outline" style="width:100%;padding:1rem;margin-bottom:0.75rem;">Enquire Now &rarr;</button>
@@ -1713,36 +1732,46 @@ document.addEventListener('DOMContentLoaded', function() {
 <div id="page-ssh" class="page">
   <div class="page-hero" style="background:linear-gradient(135deg,#1C0E04,#3A1810,#2A140A);"><div class="page-hero-content">
     <div class="page-hero-label">Specialist Supported Housing</div>
-    <h1 class="page-hero-title" style="color:var(--white);">Government-Backed.<br><em>High-Yielding.</em><br>Socially Impactful.</h1>
-    <p class="page-hero-text" style="color:rgba(255,255,255,0.6);">SSH delivers up to 16.8% NET yields on 25-year government-backed leases.</p>
+    <h1 class="page-hero-title" style="color:var(--white);">Supported Housing.<br><em>Socially Focused.</em><br>Property Investment.</h1>
+    <p class="page-hero-text" style="color:rgba(255,255,255,0.6);">Illustrative SSH yields of up to 16.8% NET may be available on some leases. Figures are subject to individual lease terms, operator performance, and property-specific factors.</p>
+    <div class="ssh-risk-warning ssh-risk-warning-dark" role="note">
+      <strong>Capital at risk and unregulated property warning</strong>
+      Direct residential and Specialist Supported Housing property purchases are unregulated tangible real estate assets. They are not regulated by the Financial Conduct Authority (FCA) and are not covered by the Financial Services Compensation Scheme (FSCS) or the Financial Ombudsman Service (FOS). Capital is at risk. Property values and rental income can fall as well as rise. Yields are illustrative only and are not guaranteed. Income depends on individual lease terms and operator performance. Information on this website is for general information only and does not constitute regulated financial, investment, mortgage, or tax advice.
+    </div>
   </div></div>
   <section style="background:var(--cream);"><div class="container"><div class="ssh-key-facts">
-    <div class="ssh-fact"><div class="ssh-fact-value">16.8% NET</div><div class="ssh-fact-label">Yields Available</div></div>
+    <div class="ssh-fact"><div class="ssh-fact-value">16.8% NET</div><div class="ssh-fact-label">Illustrative Yields</div></div>
     <div class="ssh-fact"><div class="ssh-fact-value">&#163;99,950</div><div class="ssh-fact-label">Starting Price</div></div>
-    <div class="ssh-fact"><div class="ssh-fact-value">25 Years</div><div class="ssh-fact-label">Lease Terms</div></div>
-    <div class="ssh-fact"><div class="ssh-fact-value">CPI+1%</div><div class="ssh-fact-label">Linked Returns</div></div>
-  </div></div></section>
+    <div class="ssh-fact"><div class="ssh-fact-value">25 Years</div><div class="ssh-fact-label">Typical Lease Terms</div></div>
+    <div class="ssh-fact"><div class="ssh-fact-value">CPI+1%</div><div class="ssh-fact-label">Illustrative Rent Reviews</div></div>
+  </div>
+  <p style="margin-top:1rem;font-size:0.82rem;color:var(--text-mid);line-height:1.7;font-weight:300;">Yield, price, lease length and rent review figures are illustrative only and subject to individual lease terms, operator performance, and property-specific factors.</p>
+  <div class="ssh-risk-warning" role="note" style="max-width:none;">
+    <strong>Capital at risk and unregulated property warning</strong>
+    Direct residential and Specialist Supported Housing property purchases are unregulated tangible real estate assets. They are not regulated by the Financial Conduct Authority (FCA) and are not covered by the Financial Services Compensation Scheme (FSCS) or the Financial Ombudsman Service (FOS). Capital is at risk. Property values and rental income can fall as well as rise. Yields are illustrative only and are not guaranteed. Income depends on individual lease terms and operator performance. Information on this website is for general information only and does not constitute regulated financial, investment, mortgage, or tax advice.
+  </div>
+  </div></section>
   <section><div class="container"><div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;" class="ssh-two-col">
     <div>
       <div class="section-label">What is SSH?</div>
       <h2 class="section-title">Housing for<br><em>Vulnerable Adults</em></h2>
       <div class="divider"></div>
       <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:1rem;">Specialist Supported Housing provides accommodation and care support to vulnerable adults including those with learning disabilities, mental health conditions, physical disabilities, or those transitioning out of care.</p>
-      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:1rem;">The UK government has a statutory duty to house these individuals and funds their accommodation through Housing Benefit, a government-backed income stream paid directly to property investors via regulated care providers.</p>
-      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;">This creates one of the most stable, secure, and ethically positive investment propositions available in the UK property market today.</p>
+      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;margin-bottom:1rem;">Housing Benefit may contribute to accommodation costs for eligible residents. Any rental income paid to an investor depends on the lease, the care provider, and the property arrangements in place.</p>
+      <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.8;font-weight:300;">SSH can offer a socially focused property investment. Income, occupancy and capital values are not guaranteed and can fall as well as rise.</p>
     </div>
     <div>
       <div class="section-label">Why Invest in SSH?</div>
-      <h2 class="section-title">Unparalleled<br><em>Investment Security</em></h2>
+      <h2 class="section-title">Key<br><em>Considerations</em></h2>
       <div class="divider"></div>
       <ul class="why-list" style="border-top:1px solid var(--cream-dark);">
-        <li>Government-backed income with no reliance on private tenants</li>
-        <li>25-year lease terms provide extraordinary income certainty</li>
-        <li>CPI+1% annual rent reviews protect against inflation</li>
-        <li>Zero void periods as provider pays rent regardless of occupancy</li>
-        <li>Fully managed by experienced regulated care operators</li>
-        <li>Chronic national undersupply driving long-term demand</li>
-        <li>Capital growth potential alongside strong rental income</li>
+        <li>Rental income may be supported by Housing Benefit, subject to eligibility and lease terms</li>
+        <li>Some leases may run for up to 25 years, subject to individual terms</li>
+        <li>Some leases include CPI linked annual rent reviews, which are not guaranteed</li>
+        <li>Lease arrangements may place occupancy and management with the care provider, depending on the contract</li>
+        <li>Day to day management is typically handled by the care operator</li>
+        <li>Demand for supported housing remains a feature of the UK market</li>
+        <li>Capital growth is possible but not guaranteed</li>
         <li>Positive social impact housing the most vulnerable</li>
       </ul>
     </div>
@@ -1751,16 +1780,20 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="section-label">Key Benefits</div>
     <h2 class="section-title">Everything Investors <em>Want</em></h2>
     <div class="ssh-benefits-grid">
-      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#127963;</div><div class="ssh-benefit-title">Government-Backed Income</div><p class="ssh-benefit-text">Rental income funded through the UK Housing Benefit system, one of the most secure income streams available to any investor.</p></div>
-      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#128200;</div><div class="ssh-benefit-title">13% NET Yields</div><p class="ssh-benefit-text">SSH properties deliver NET yields of up to 13%, significantly outperforming standard buy-to-let and most other asset classes.</p></div>
-      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#128203;</div><div class="ssh-benefit-title">25-Year Lease Security</div><p class="ssh-benefit-text">25-year lease agreements provide extraordinary income certainty that simply does not exist in conventional property investment.</p></div>
-      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#128202;</div><div class="ssh-benefit-title">Inflation-Linked Returns</div><p class="ssh-benefit-text">CPI+1% annual rent reviews mean your income grows every year in line with and beyond inflation.</p></div>
-      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#129309;</div><div class="ssh-benefit-title">Fully Managed</div><p class="ssh-benefit-text">All management handled by experienced regulated care providers. As an investor you are completely hands-off.</p></div>
+      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#127963;</div><div class="ssh-benefit-title">Housing Benefit Linked Income</div><p class="ssh-benefit-text">Rental income may be funded through the UK Housing Benefit system. Payment depends on the lease, the operator, and the relevant housing arrangements.</p></div>
+      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#128200;</div><div class="ssh-benefit-title">Illustrative NET Yields</div><p class="ssh-benefit-text">Some SSH properties have been marketed with illustrative NET yields of up to 16.8%. These figures are not guaranteed and are subject to individual lease terms, operator performance, and property-specific factors.</p></div>
+      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#128203;</div><div class="ssh-benefit-title">Long Term Leases</div><p class="ssh-benefit-text">Some SSH leases may run for up to 25 years. Lease length does not guarantee income, occupancy, or returns.</p></div>
+      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#128202;</div><div class="ssh-benefit-title">Rent Review Terms</div><p class="ssh-benefit-text">Where a lease includes CPI linked rent reviews, income may change over time. Reviews are not guaranteed and depend on the lease.</p></div>
+      <div class="ssh-benefit"><div class="ssh-benefit-icon">&#129309;</div><div class="ssh-benefit-title">Operator Managed</div><p class="ssh-benefit-text">Day to day management is typically handled by the care provider, subject to the lease and operator performance.</p></div>
       <div class="ssh-benefit"><div class="ssh-benefit-icon">&#128154;</div><div class="ssh-benefit-title">Positive Social Impact</div><p class="ssh-benefit-text">Your investment directly funds safe quality housing for some of the most vulnerable individuals in the UK.</p></div>
+    </div>
+    <div class="ssh-risk-warning" role="note" style="max-width:none;margin-top:1.5rem;">
+      <strong>Capital at risk and unregulated property warning</strong>
+      Direct residential and Specialist Supported Housing property purchases are unregulated tangible real estate assets. They are not regulated by the Financial Conduct Authority (FCA) and are not covered by the Financial Services Compensation Scheme (FSCS) or the Financial Ombudsman Service (FOS). Capital is at risk. Property values and rental income can fall as well as rise. Yields are illustrative only and are not guaranteed. Income depends on individual lease terms and operator performance. Information on this website is for general information only and does not constitute regulated financial, investment, mortgage, or tax advice.
     </div>
   </div></section>
   <div class="cta-section"><div class="container">
-    <h2 class="cta-title">Secure Your SSH Investment Today</h2>
+    <h2 class="cta-title">Discuss SSH Opportunities</h2>
     <p class="cta-text">Speak with our SSH specialists to learn more and discuss available opportunities.</p>
     <button class="btn-dark" onclick="siteNav(event,'/contact')">Speak to an SSH Specialist</button>
   </div></div>
@@ -2046,7 +2079,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="calc-field"><label for="ic-target">Target Net Yield (optional)</label><input id="ic-target" type="number" min="0.01" max="100" step="0.1" value="8"></div>
       <button class="btn-primary" type="button" onclick="calculateInvestment()">Calculate Returns</button>
     </div>
-    <div class="calc-result"><div class="result-label">Gross Yield</div><div class="result-value" id="ic-gross">8.00%</div><div class="result-rows"><div class="result-row"><span>Annual Rental Income</span><span id="ic-out-rent">£20,000</span></div><div class="result-row"><span>Annual Costs</span><span id="ic-out-costs">£2,000</span></div><div class="result-row"><span>Annual Net Income</span><span id="ic-net-income">£18,000</span></div><div class="result-row"><span>Net Yield</span><span id="ic-net-yield">7.20%</span></div><div class="result-row"><span>Price for Target Yield</span><span id="ic-target-price">£225,000</span></div></div><p class="calc-note">Yield calculations exclude finance, tax and transaction costs unless entered as annual property costs. They are illustrative and should not be treated as a forecast of investment performance.</p></div>
+    <div class="calc-result"><div class="result-label">Gross Yield</div><div class="result-value" id="ic-gross">8.00%</div><div class="result-rows"><div class="result-row"><span>Annual Rental Income</span><span id="ic-out-rent">£20,000</span></div><div class="result-row"><span>Annual Costs</span><span id="ic-out-costs">£2,000</span></div><div class="result-row"><span>Annual Net Income</span><span id="ic-net-income">£18,000</span></div><div class="result-row"><span>Net Yield</span><span id="ic-net-yield">7.20%</span></div><div class="result-row"><span>Price for Target Yield</span><span id="ic-target-price">£225,000</span></div></div><p class="calc-note">Yield calculations exclude finance, tax and transaction costs unless entered as annual property costs. They are illustrative only and subject to individual lease terms, operator performance, and property-specific factors. They should not be treated as a forecast of investment performance. Capital is at risk. Direct property purchases are unregulated and are not covered by the FSCS or FOS.</p></div>
   </div></section>
 </div>
 
@@ -2685,7 +2718,9 @@ async function openDevDetail(id, fromRoute) {
 
   // Price & yield
   document.getElementById('dev-detail-price').innerHTML = d.price ? '&pound;' + Number(d.price).toLocaleString('en-GB') : '';
-  document.getElementById('dev-detail-yield').textContent = d.yield ? d.yield + '% NET Yield' : '';
+  document.getElementById('dev-detail-yield').textContent = d.yield ? d.yield + '% NET illustrative yield' : '';
+  var yieldNote = document.getElementById('dev-detail-yield-note');
+  if (yieldNote) yieldNote.style.display = d.yield ? 'block' : 'none';
 
   // Sidebar stats
   var sideStats = '';
@@ -2765,7 +2800,7 @@ function openDevModal(index) {
   document.getElementById('dev-modal-meta').innerHTML = meta.map(function(m){ return '<span style="background:var(--cream);padding:0.3rem 0.75rem;border-radius:100px;">' + m + '</span>'; }).join('');
   var stats = '';
   if (d.price) stats += '<div style="background:var(--cream);border-radius:8px;padding:1rem;text-align:center;"><div style="font-family:var(--font-display);font-size:1.5rem;color:var(--navy);font-weight:600;">&pound;' + Number(d.price).toLocaleString('en-GB') + '</div><div style="font-size:0.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.08em;">Price</div></div>';
-  if (d.yield) stats += '<div style="background:var(--cream);border-radius:8px;padding:1rem;text-align:center;"><div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-dark);font-weight:600;">' + d.yield + '% NET</div><div style="font-size:0.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.08em;">Yield</div></div>';
+  if (d.yield) stats += '<div style="background:var(--cream);border-radius:8px;padding:1rem;text-align:center;"><div style="font-family:var(--font-display);font-size:1.5rem;color:var(--gold-dark);font-weight:600;">' + d.yield + '% NET</div><div style="font-size:0.7rem;color:var(--text-light);text-transform:uppercase;letter-spacing:0.08em;">Illustrative Yield</div></div>';
   document.getElementById('dev-modal-stats').innerHTML = stats;
   document.getElementById('dev-modal-desc').textContent = d.shortDescription || '';
   document.getElementById('dev-modal-brochure-btn').onclick = function(){ closeDevModal(); openBrochureModal(d.title); };
@@ -3338,7 +3373,8 @@ function calculateInvestment() {
     calculators:['Property Investment Calculators | Leading Property Partners','Use our property investment calculators to explore mortgage, stamp duty and investment returns.'],
     faq:['Property Investment FAQs | Leading Property Partners','Answers to common questions about UK property investment, developments and our services.'],
     articles:['UK Property Investment Articles & Guides | Leading Property Partners','Property investment insights, market updates and educational guides from Leading Property Partners.'],
-    contact:['Contact Leading Property Partners | UK Property Investment','Contact Leading Property Partners to discuss UK property investment opportunities and your investment goals.']
+    contact:['Contact Leading Property Partners | UK Property Investment','Contact Leading Property Partners to discuss UK property investment opportunities and your investment goals.'],
+    ssh:['Specialist Supported Housing | Leading Property Partners','Illustrative Specialist Supported Housing information from Leading Property Partners. Yields are not guaranteed and capital is at risk.']
   };
   function cleanPath(){ return (window.location.pathname||'/').replace(/\/+$/,'')||'/'; }
   function setMeta(page,titleOverride){
@@ -3449,7 +3485,7 @@ function calculateInvestment() {
       var q='*[_type=="development" && featured==true] | order(_createdAt desc)[0...6]{_id,title,slug,city,area,price,yield,status,badgeText,"image":images[0].asset._ref}';
       var items=await sanityQuery(q);
       if(!items||!items.length){el.innerHTML='<div style="grid-column:1/-1;padding:2rem 0;color:var(--text-light);">Featured developments will appear here as they are marked Featured in Sanity Studio.</div>';return;}
-      el.innerHTML=items.map(function(d){var img=sanityImg(d.image);var loc=[d.area,d.city].filter(Boolean).join(', ');return '<article class="featured-home-card" tabindex="0" data-home-dev="'+encodeURIComponent(d._id)+'"><div class="featured-home-image" style="'+(img?'background-image:url(\''+img+'\')':'')+'">'+(d.badgeText?'<span class="featured-home-badge">'+escapeHtml(d.badgeText)+'</span>':'<span class="featured-home-badge">Featured</span>')+'</div><div class="featured-home-body"><div class="featured-home-location">'+escapeHtml(loc||'UK')+'</div><div class="featured-home-title">'+escapeHtml(d.title||'Development')+'</div><div class="featured-home-meta">'+(d.status?'<span>'+escapeHtml(d.status)+'</span>':'')+(d.yield?'<span>'+escapeHtml(String(d.yield))+'% Yield</span>':'')+'</div>'+(d.price?'<div class="featured-home-price">From £'+Number(d.price).toLocaleString('en-GB')+'</div>':'')+'</div></article>';}).join('');
+      el.innerHTML=items.map(function(d){var img=sanityImg(d.image);var loc=[d.area,d.city].filter(Boolean).join(', ');return '<article class="featured-home-card" tabindex="0" data-home-dev="'+encodeURIComponent(d._id)+'"><div class="featured-home-image" style="'+(img?'background-image:url(\''+img+'\')':'')+'">'+(d.badgeText?'<span class="featured-home-badge">'+escapeHtml(d.badgeText)+'</span>':'<span class="featured-home-badge">Featured</span>')+'</div><div class="featured-home-body"><div class="featured-home-location">'+escapeHtml(loc||'UK')+'</div><div class="featured-home-title">'+escapeHtml(d.title||'Development')+'</div><div class="featured-home-meta">'+(d.status?'<span>'+escapeHtml(d.status)+'</span>':'')+(d.yield?'<span>'+escapeHtml(String(d.yield))+'% illustrative yield</span>':'')+'</div>'+(d.price?'<div class="featured-home-price">From £'+Number(d.price).toLocaleString('en-GB')+'</div>':'')+'</div></article>';}).join('');
       el.querySelectorAll('[data-home-dev]').forEach(function(card){card.addEventListener('click',function(){var id=decodeURIComponent(card.getAttribute('data-home-dev'));openDevelopmentById(id);});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();var id=decodeURIComponent(card.getAttribute('data-home-dev'));openDevelopmentById(id);}});});
     }catch(e){el.innerHTML='<div style="grid-column:1/-1;padding:2rem 0;color:var(--text-light);">Featured developments are temporarily unavailable.</div>';}
   }
